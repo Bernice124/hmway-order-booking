@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1457d9">
+<meta name="description" content="Hmway Order Booking — place an order or booking request and track it by reference number and phone.">
+<title>Hmway Order Booking</title>
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--text:#15233d;--muted:#64748f;--line:#dbe4f2;--blue:#1457d9;--blue2:#0d3f9e;--soft:#eaf1ff;--ok:#0c7a4b;--okbg:#e6f6ee;--err:#b42318;--errbg:#fdecea;--amber:#9a6700;--amberbg:#fff3d6;--shadow:0 10px 30px rgba(21,35,61,.10)}
+body.dark{--bg:#0d1526;--card:#16213a;--text:#eef3ff;--muted:#a7b4cc;--line:#2a3a5c;--soft:#1d2c4d;--okbg:#123528;--errbg:#3d1a16;--amberbg:#3a2d10;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Myanmar",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 110px}
+header.top{display:flex;align-items:center;gap:12px;padding:10px 2px 16px}
+.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,var(--blue),var(--blue2));color:#fff;display:grid;place-items:center;font-size:26px;flex:0 0 auto}
+.brand h1{font-size:21px;margin:0;line-height:1.25}.brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.topBtns{margin-left:auto;display:flex;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:15px}
+body.dark .chip{color:#9dbdff}
+.hero{background:linear-gradient(145deg,var(--blue),var(--blue2));color:#fff;border-radius:20px;padding:22px 20px;box-shadow:var(--shadow)}
+.hero small{letter-spacing:.12em;font-weight:700;opacity:.85}.hero h2{margin:6px 0 8px;font-size:27px;line-height:1.3}.hero p{margin:0;opacity:.92}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:22px}.sub{color:var(--muted);margin:0 0 16px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.btn{width:100%;margin-top:20px;padding:15px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn2{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--blue);font:inherit;font-weight:700;cursor:pointer}
+body.dark .btn2{color:#9dbdff}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.notice{border-radius:12px;padding:13px 15px;margin-top:16px;background:var(--soft)}
+.notice.ok{background:var(--okbg);color:var(--ok)}.notice.err{background:var(--errbg);color:var(--err)}
+.refBig{font-size:34px;font-weight:900;letter-spacing:.06em;margin:6px 0}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:14px;background:var(--amberbg);color:var(--amber)}
+.pill.confirmed,.pill.completed{background:var(--okbg);color:var(--ok)}.pill.cancelled{background:var(--errbg);color:var(--err)}
+.detail{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin-top:14px}.detail dt{color:var(--muted);font-weight:700}.detail dd{margin:0;word-break:break-word}
+@media(max-width:520px){.detail{grid-template-columns:118px 1fr}}
+.progress{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:var(--muted)}
+.step .dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:0 0 auto;font-size:14px;background:var(--card)}
+.step.done{color:var(--text)}.step.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.privacy{color:var(--muted);font-size:14px;margin-top:14px;text-align:center}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+nav .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tab{padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+[hidden]{display:none!important}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#15233d;color:#fff;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:5;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">🧾</div>
+    <div class="brand"><h1>Hmway Order Booking</h1><p>Aye Min ( MIT )</p></div>
+    <div class="topBtns">
+      <button class="chip" id="langBtn" type="button">English</button>
+      <button class="chip" id="themeBtn" type="button" aria-label="Dark / Light">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <small id="heroEyebrow"></small>
+    <h2 id="heroTitle"></h2>
+    <p id="heroIntro"></p>
+  </section>
+
+  <section class="card" id="orderView">
+    <h2 id="formTitle"></h2>
+    <p class="sub" id="formIntro"></p>
+    <form id="orderForm" novalidate>
+      <label for="fCategory" id="lCategory"></label>
+      <select id="fCategory"></select>
+      <div class="row">
+        <div><label for="fName" id="lName"></label><input id="fName" autocomplete="name" required></div>
+        <div><label for="fPhone" id="lPhone"></label><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xxxxxxxxx" required></div>
+      </div>
+      <label for="fEmail" id="lEmail"></label>
+      <input id="fEmail" type="email" autocomplete="email" placeholder="name@example.com">
+      <label for="fItem" id="lItem"></label>
+      <input id="fItem" required>
+      <div class="row">
+        <div><label for="fQty" id="lQty"></label><input id="fQty" type="number" min="1" max="9999" value="1" inputmode="numeric"></div>
+        <div><label for="fDate" id="lDate"></label><input id="fDate" type="date"></div>
+      </div>
+      <label for="fTime" id="lTime"></label>
+      <input id="fTime" type="time">
+      <label for="fNotes" id="lNotes"></label>
+      <textarea id="fNotes" rows="3"></textarea>
+      <div id="orderMsg"></div>
+      <button class="btn" id="submitBtn" type="submit"></button>
+      <p class="privacy" id="privacy"></p>
+    </form>
+    <div id="successBox"></div>
+  </section>
+
+  <section class="card" id="trackView" hidden>
+    <h2 id="trackTitle"></h2>
+    <p class="sub" id="trackIntro"></p>
+    <form id="trackForm" novalidate>
+      <label for="tRef" id="lRef"></label>
+      <input id="tRef" placeholder="HMXXXXXX" autocapitalize="characters" required>
+      <label for="tPhone" id="lTPhone"></label>
+      <input id="tPhone" type="tel" inputmode="tel" placeholder="09xxxxxxxxx" required>
+      <div id="trackMsg"></div>
+      <button class="btn" id="trackBtn" type="submit"></button>
+    </form>
+    <div id="trackResult"></div>
+  </section>
+</div>
+
+<nav class="bottom"><div class="inner">
+  <button class="tab active" id="tabOrder" type="button"></button>
+  <button class="tab" id="tabTrack" type="button"></button>
+</div></nav>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const SUPABASE_URL = "https://rxzdqobxmenbcbxykeif.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_kzlE-0h80FEMwNR_AK-ObQ_O_9-XfSU";
+const $ = s => document.querySelector(s);
+const categories = [
+  {value:"general",en:"General order / service",my:"အထွေထွေ အော်ဒါ / ဝန်ဆောင်မှု"},
+  {value:"shopping",en:"Shopping / Products",my:"ဈေးဝယ်ခြင်း / ကုန်ပစ္စည်းများ"},
+  {value:"food",en:"Food & Restaurant",my:"အစားအသောက် / စားသောက်ဆိုင်"},
+  {value:"hotel",en:"Hotel / Accommodation",my:"ဟိုတယ် / တည်းခိုခန်း"},
+  {value:"appointment",en:"Appointment / Consultation",my:"ချိန်းဆိုမှု / တိုင်ပင်ဆွေးနွေးမှု"},
+  {value:"transport",en:"Transport / Delivery",my:"ပို့ဆောင်ရေး / Delivery"},
+  {value:"event",en:"Event / Venue Booking",my:"ပွဲ / နေရာ ကြိုတင်မှာယူမှု"},
+  {value:"other",en:"Other",my:"အခြား"}
+];
+const statusLabels = {
+  en:{pending:"Pending",confirmed:"Confirmed",in_progress:"In progress",completed:"Completed",cancelled:"Cancelled"},
+  my:{pending:"စောင့်ဆိုင်းနေ",confirmed:"အတည်ပြုပြီး",in_progress:"လုပ်ဆောင်နေ",completed:"ပြီးစီး",cancelled:"ပယ်ဖျက်ပြီး"}
+};
+const copy = {
+  en:{eyebrow:"SIMPLE ORDER MANAGEMENT",heroTitle:"One place for every order and booking.",heroIntro:"Place a request for products, services, appointments, rooms, food or events. No online payment is required.",
+    formTitle:"Tell us what you need.",formIntro:"Choose a category, share your details and submit. The team will review your request and update its status.",
+    category:"Business category *",name:"Full name *",phone:"Phone number *",email:"Email address",item:"Product / service / booking *",itemPh:"What would you like to order or book?",
+    qty:"Quantity",date:"Preferred date",time:"Preferred time",notes:"Additional notes",notesPh:"Address, preferences or special instructions...",
+    submit:"Submit request",submitting:"Submitting...",privacy:"Your details are used only to manage this request. No payment required.",
+    required:"Please fill in your name, phone number and what you would like to order or book.",badEmail:"Please check the email address.",
+    success:"Your request has been submitted successfully.",yourRef:"Your reference number",keepRef:"Keep this number with your phone number to track your request.",
+    copyRef:"Copy reference",share:"Share",trackThis:"Track this request",copied:"Copied.",
+    orderTab:"🧾 Order",trackTab:"🔎 Track",trackTitle:"Track your request.",trackIntro:"Enter your reference number and the phone number used when booking.",
+    ref:"Reference number *",find:"Find request",searching:"Searching...",notFound:"No matching request found. Check your reference number and phone number.",
+    customer:"Customer",request:"Request",categoryLabel:"Category",submittedAt:"Submitted",booking:"Booking date / time",progress:"Progress",
+    cancelledMsg:"This request has been cancelled. Please contact the administrator if you need help.",
+    network:"Could not connect. Check your internet connection and try again.",failed:"Something went wrong. Please try again."},
+  my:{eyebrow:"ရိုးရှင်းသော အော်ဒါစီမံခန့်ခွဲမှု",heroTitle:"အော်ဒါနှင့် ဘိုကင်အားလုံး တစ်နေရာတည်းတွင်။",heroIntro:"ကုန်ပစ္စည်း၊ ဝန်ဆောင်မှု၊ ချိန်းဆိုမှု၊ အခန်း၊ အစားအသောက် သို့မဟုတ် ပွဲများအတွက် တောင်းဆိုမှုတင်နိုင်ပါသည်။ အွန်လိုင်းငွေပေးချေရန် မလိုပါ။",
+    formTitle:"သင်လိုအပ်သည်ကို ပြောပြပါ။",formIntro:"အမျိုးအစားရွေးချယ်ပြီး အချက်အလက်ဖြည့်ကာ တင်သွင်းပါ။ ဝန်ထမ်းများက စစ်ဆေးပြီး အခြေအနေပြောင်းလဲပေးပါမည်။",
+    category:"လုပ်ငန်းအမျိုးအစား *",name:"အမည်အပြည့်အစုံ *",phone:"ဖုန်းနံပါတ် *",email:"အီးမေးလ်",item:"ကုန်ပစ္စည်း / ဝန်ဆောင်မှု / ဘိုကင် *",itemPh:"မည်သည့်အရာကို မှာယူလိုပါသလဲ?",
+    qty:"အရေအတွက်",date:"လိုချင်သောရက်",time:"လိုချင်သောအချိန်",notes:"အခြားမှတ်ချက်များ",notesPh:"လိပ်စာ၊ စိတ်ကြိုက်အချက်အလက် သို့မဟုတ် အထူးညွှန်ကြားချက်များ...",
+    submit:"တောင်းဆိုမှုတင်သွင်းရန်",submitting:"တင်သွင်းနေသည်...",privacy:"သင့်အချက်အလက်များကို ဤတောင်းဆိုမှုအတွက်သာ အသုံးပြုပါမည်။ ငွေပေးချေရန် မလိုပါ။",
+    required:"အမည်၊ ဖုန်းနံပါတ်နှင့် မှာယူလိုသောအရာကို ဖြည့်ပါ။",badEmail:"အီးမေးလ်လိပ်စာကို ပြန်စစ်ပါ။",
+    success:"သင့်တောင်းဆိုမှုကို အောင်မြင်စွာ လက်ခံရရှိပါပြီ။",yourRef:"သင့်ရည်ညွှန်းနံပါတ်",keepRef:"ခြေရာခံရန် ဒီနံပါတ်နှင့် ဖုန်းနံပါတ်ကို သိမ်းထားပါ။",
+    copyRef:"နံပါတ်ကူးရန်",share:"မျှဝေရန်",trackThis:"ခြေရာခံရန်",copied:"ကူးပြီးပါပြီ။",
+    orderTab:"🧾 အော်ဒါ",trackTab:"🔎 ခြေရာခံ",trackTitle:"သင့်တောင်းဆိုမှုကို ခြေရာခံပါ။",trackIntro:"ဘိုကင်တင်စဉ် ရရှိခဲ့သော ရည်ညွှန်းနံပါတ်နှင့် ဖုန်းနံပါတ်ကို ထည့်ပါ။",
+    ref:"ရည်ညွှန်းနံပါတ် *",find:"ရှာဖွေရန်",searching:"ရှာဖွေနေသည်...",notFound:"ကိုက်ညီသော တောင်းဆိုမှု မတွေ့ပါ။ ရည်ညွှန်းနံပါတ်နှင့် ဖုန်းနံပါတ်ကို ပြန်စစ်ပါ။",
+    customer:"ဖောက်သည်",request:"တောင်းဆိုမှု",categoryLabel:"အမျိုးအစား",submittedAt:"တင်သွင်းချိန်",booking:"ဘိုကင်ရက် / အချိန်",progress:"တိုးတက်မှု",
+    cancelledMsg:"ဤတောင်းဆိုမှုကို ပယ်ဖျက်ထားပါသည်။ အကူအညီလိုပါက စီမံခန့်ခွဲသူထံ ဆက်သွယ်ပါ။",
+    network:"ချိတ်ဆက်၍ မရပါ။ Internet ကို စစ်ပြီး ပြန်စမ်းပါ။",failed:"အမှားတစ်ခု ဖြစ်သွားပါတယ်။ ပြန်စမ်းကြည့်ပါ။"}
+};
+let lang = localStorage.getItem("hob_web_lang") || "my";
+let theme = localStorage.getItem("hob_web_theme") || "light";
+const t = () => copy[lang];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const categoryLabel = v => (categories.find(c => c.value === v) || {})[lang] || v || "-";
+const statusLabel = s => statusLabels[lang][s] || s || "-";
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),2400)}
+function notice(el,msg,type){el.innerHTML = msg ? `<div class="notice ${type||""}">${esc(msg)}</div>` : ""}
+function applyTheme(){document.body.classList.toggle("dark",theme==="dark");$("#themeBtn").textContent = theme==="dark" ? "☀️" : "🌙";localStorage.setItem("hob_web_theme",theme)}
+function render(){
+  document.documentElement.lang = lang;
+  $("#langBtn").textContent = lang==="my" ? "English" : "မြန်မာ";
+  $("#heroEyebrow").textContent=t().eyebrow;$("#heroTitle").textContent=t().heroTitle;$("#heroIntro").textContent=t().heroIntro;
+  $("#formTitle").textContent=t().formTitle;$("#formIntro").textContent=t().formIntro;
+  $("#lCategory").textContent=t().category;$("#lName").textContent=t().name;$("#lPhone").textContent=t().phone;
+  $("#lEmail").textContent=t().email;$("#lItem").textContent=t().item;$("#fItem").placeholder=t().itemPh;
+  $("#lQty").textContent=t().qty;$("#lDate").textContent=t().date;$("#lTime").textContent=t().time;
+  $("#lNotes").textContent=t().notes;$("#fNotes").placeholder=t().notesPh;
+  $("#submitBtn").textContent=t().submit;$("#privacy").textContent=t().privacy;
+  const selected=$("#fCategory").value||"general";
+  $("#fCategory").innerHTML=categories.map(c=>`<option value="${c.value}">${esc(c[lang])}</option>`).join("");
+  $("#fCategory").value=categories.some(c=>c.value===selected)?selected:"general";
+  $("#trackTitle").textContent=t().trackTitle;$("#trackIntro").textContent=t().trackIntro;
+  $("#lRef").textContent=t().ref;$("#lTPhone").textContent=t().phone;$("#trackBtn").textContent=t().find;
+  $("#tabOrder").textContent=t().orderTab;$("#tabTrack").textContent=t().trackTab;
+  localStorage.setItem("hob_web_lang",lang);
+}
+function showView(v){
+  $("#orderView").hidden = v!=="order";$("#trackView").hidden = v!=="track";
+  $("#tabOrder").classList.toggle("active",v==="order");$("#tabTrack").classList.toggle("active",v==="track");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function supabaseFetch(path,options){
+  let res;
+  try{
+    res = await fetch(SUPABASE_URL+path,{...options,headers:{apikey:SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json",...(options.headers||{})}});
+  }catch(e){const err=new Error(t().network);err.network=true;throw err}
+  const text = await res.text();
+  let data=null;try{data=text?JSON.parse(text):null}catch(e){}
+  if(!res.ok){const err=new Error((data&&(data.message||data.hint))||t().failed);err.status=res.status;err.code=data&&data.code;throw err}
+  return data;
+}
+function makeReference(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return "HM"+s}
+const draftIds=["fCategory","fName","fPhone","fEmail","fItem","fQty","fDate","fTime","fNotes"];
+function saveDraft(){const d={};draftIds.forEach(id=>d[id]=$("#"+id).value);localStorage.setItem("hob_web_draft",JSON.stringify(d))}
+function restoreDraft(){try{const d=JSON.parse(localStorage.getItem("hob_web_draft")||"{}");draftIds.forEach(id=>{if(d[id]!==undefined)$("#"+id).value=d[id]})}catch(e){}}
+draftIds.forEach(id=>$("#"+id).addEventListener("input",saveDraft));
+
+$("#orderForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("#fName").value.trim(),phone=$("#fPhone").value.trim(),email=$("#fEmail").value.trim(),item=$("#fItem").value.trim();
+  if(!name||!phone||!item){notice($("#orderMsg"),t().required,"err");return}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notice($("#orderMsg"),t().badEmail,"err");return}
+  notice($("#orderMsg"),"");
+  const btn=$("#submitBtn");btn.disabled=true;btn.textContent=t().submitting;
+  const base={business_category:$("#fCategory").value,customer_name:name,phone,email:email||null,item_name:item,
+    quantity:Math.max(1,parseInt($("#fQty").value,10)||1),booking_date:$("#fDate").value||null,
+    booking_time:$("#fTime").value||null,notes:$("#fNotes").value.trim()||null,status:"pending"};
+  try{
+    let reference=null;
+    for(let attempt=0;attempt<3&&!reference;attempt++){
+      const candidate=makeReference();
+      try{
+        await supabaseFetch("/rest/v1/orders",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({...base,reference:candidate})});
+        reference=candidate;
+      }catch(err){
+        if(err.code==="23505"&&attempt<2)continue;
+        throw err;
+      }
+    }
+    localStorage.removeItem("hob_web_draft");
+    $("#orderForm").reset();$("#fQty").value=1;render();
+    $("#successBox").innerHTML=`<div class="notice ok"><b>${esc(t().success)}</b><div>${esc(t().yourRef)}</div><div class="refBig">${esc(reference)}</div><div>${esc(t().keepRef)}</div>
+      <div class="actions"><button class="btn2" type="button" id="copyRefBtn">${esc(t().copyRef)}</button>
+      <button class="btn2" type="button" id="shareRefBtn">${esc(t().share)}</button>
+      <button class="btn2" type="button" id="trackRefBtn">${esc(t().trackThis)}</button></div></div>`;
+    $("#copyRefBtn").onclick=async()=>{try{await navigator.clipboard.writeText(reference)}catch(e){}toast(t().copied)};
+    $("#shareRefBtn").onclick=async()=>{
+      const text=`Hmway Order Booking\n${t().yourRef}: ${reference}\n${location.href}`;
+      if(navigator.share){try{await navigator.share({title:"Hmway Order Booking",text})}catch(e){}}
+      else{try{await navigator.clipboard.writeText(text)}catch(e){}toast(t().copied)}
+    };
+    $("#trackRefBtn").onclick=()=>{$("#tRef").value=reference;$("#tPhone").value=phone;showView("track")};
+    $("#successBox").scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(err){
+    notice($("#orderMsg"),err.network?err.message:t().failed,"err");
+  }finally{btn.disabled=false;btn.textContent=t().submit}
+});
+
+function fmtDate(v){if(!v)return"-";const d=new Date(v);return isNaN(d)?v:d.toLocaleString(lang==="my"?"my-MM":"en-GB")}
+$("#trackForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const reference=$("#tRef").value.trim().toUpperCase(),phone=$("#tPhone").value.trim();
+  if(!reference||!phone){notice($("#trackMsg"),t().required,"err");return}
+  notice($("#trackMsg"),"");$("#trackResult").innerHTML="";
+  const btn=$("#trackBtn");btn.disabled=true;btn.textContent=t().searching;
+  try{
+    const rows=await supabaseFetch("/rest/v1/rpc/track_order",{method:"POST",body:JSON.stringify({p_reference:reference,p_phone:phone})});
+    const order=Array.isArray(rows)?rows[0]:rows;
+    if(!order){notice($("#trackMsg"),t().notFound,"err");return}
+    const stages=["pending","confirmed","in_progress","completed"];
+    const current=stages.indexOf(order.status);
+    const progress=order.status==="cancelled"
+      ? `<div class="notice err">${esc(t().cancelledMsg)}</div>`
+      : `<div class="progress"><b>${esc(t().progress)}</b>${stages.map((s,i)=>`<div class="step ${i<=current?"done":""}"><span class="dot">${i<=current?"✓":"○"}</span><span>${esc(statusLabel(s))}</span></div>`).join("")}</div>`;
+    $("#trackResult").innerHTML=`<div class="notice"><div>${esc(t().yourRef)}</div><div class="refBig">${esc(order.reference)}</div>
+      <span class="pill ${esc(order.status)}">${esc(statusLabel(order.status))}</span>
+      <dl class="detail">
+        <dt>${esc(t().request)}</dt><dd>${esc(order.item_name)} × ${esc(order.quantity)}</dd>
+        <dt>${esc(t().customer)}</dt><dd>${esc(order.customer_name)}</dd>
+        <dt>${esc(t().categoryLabel)}</dt><dd>${esc(categoryLabel(order.business_category))}</dd>
+        <dt>${esc(t().submittedAt)}</dt><dd>${esc(fmtDate(order.created_at))}</dd>
+        ${order.booking_date?`<dt>${esc(t().booking)}</dt><dd>${esc(order.booking_date)} ${esc(order.booking_time||"")}</dd>`:""}
+      </dl>${progress}</div>`;
+  }catch(err){
+    notice($("#trackMsg"),err.network?err.message:t().failed,"err");
+  }finally{btn.disabled=false;btn.textContent=t().find}
+});
+
+$("#langBtn").onclick=()=>{lang=lang==="my"?"en":"my";render()};
+$("#themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";applyTheme()};
+$("#tabOrder").onclick=()=>showView("order");
+$("#tabTrack").onclick=()=>showView("track");
+applyTheme();render();restoreDraft();
+</script>
+</body>
+</html>
